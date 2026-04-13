@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Persona OS Marketing Suite — Zero-Dollar AI Marketing for Local Businesses</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0E1532;
+      --navy-2: #131A3A;
+      --navy-3: #182042;
+      --card: #111836;
+      --border: #1E2650;
+      --border-light: #253060;
+      --orange: #E77B61;
+      --orange-dark: #D06A52;
+      --orange-light: #F09580;
+      --orange-glow: rgba(231,123,97,0.15);
+      --orange-subtle: rgba(231,123,97,0.07);
+      --lime: #B7EC60;
+      --lime-subtle: rgba(183,236,96,0.1);
+      --white: #FFFFFF;
+      --off-white: #F0EEEB;
+      --text-primary: #FFFFFF;
+      --text-secondary: #9BA3C2;
+      --text-muted: #4D5680;
+      --radius-sm: 4px;
+      --radius-md: 10px;
+      --radius-lg: 18px;
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* --- NAV --- */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      background: rgba(14,21,50,0.92);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: white;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .nav-logo span { color: var(--orange); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: white; }
+    .nav-cta {
+      background: var(--orange) !important;
+      color: white !important;
+      font-weight: 700 !important;
+      border-radius: 6px !important;
+      padding: 9px 20px !important;
+      transition: background var(--transition) !important;
+    }
+    .nav-cta:hover { background: var(--orange-dark) !important; }
+    .nav-mobile-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      color: white;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .nav-mobile-btn { display: block; }
+    }
+
+    /* --- HERO --- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--navy);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 50%, rgba(231,123,97,0.1) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 20% 80%, rgba(183,236,96,0.04) 0%, transparent 60%),
+        linear-gradient(135deg, #0E1532 0%, #131A3A 50%, #0E1532 100%);
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(231,123,97,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(231,123,97,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 120px 48px 80px;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 80px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange-subtle);
+      border: 1px solid rgba(231,123,97,0.3);
+      color: var(--orange);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--orange);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.4); }
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: white;
+      margin-bottom: 24px;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--orange);
+    }
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      max-width: 560px;
+      margin-bottom: 36px;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange);
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 15px 32px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .btn-primary:hover { background: var(--orange-dark); transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 15px 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border-light);
+      text-decoration: none;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .btn-secondary:hover { border-color: var(--orange); background: var(--orange-subtle); }
+    .hero-proof {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .hero-stat strong {
+      display: block;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: white;
+    }
+    .hero-stat span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .hero-stat-divider {
+      width: 1px;
+      height: 40px;
+      background: var(--border);
+    }
+    /* Hero Card */
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--orange), transparent);
+    }
+    .hero-card-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 12px;
+    }
+    .hero-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 8px;
+    }
+    .hero-card p {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+    .hero-card-features {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .hero-card-feature {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+    .hero-card-feature .check {
+      width: 20px; height: 20px;
+      background: var(--orange-subtle);
+      border: 1px solid rgba(231,123,97,0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--orange);
+      font-size: 0.7rem;
+    }
+    .hero-card-price {
+      margin-bottom: 20px;
+    }
+    .hero-card-price .orig {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      margin-bottom: 4px;
+    }
+    .hero-card-price .curr {
+      font-size: 2rem;
+      font-weight: 700;
+      color: white;
+    }
+    .hero-card-price .curr span {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+    .btn-card {
+      display: block;
+      text-align: center;
+      background: var(--orange);
+      color: white;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 14px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background var(--transition);
+      margin-bottom: 12px;
+    }
+    .btn-card:hover { background: var(--orange-dark); }
+    .hero-card-guarantee {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    @media (max-width: 900px) {
+      .hero-content { grid-template-columns: 1fr; gap: 40px; padding: 100px 24px 60px; }
+      .hero-card { max-width: 480px; }
+    }
+
+    /* --- LOGO BAR --- */
+    .logo-bar {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 0;
+      background: var(--navy-2);
+    }
+    .logo-bar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .logo-bar-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-right: 8px;
+    }
+    .logo-item {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0 20px;
+      border-right: 1px solid var(--border);
+    }
+    .logo-item:last-child { border-right: none; }
+
+    /* --- SECTION SHARED --- */
+    section { padding: 100px 0; }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-label::before {
+      content: '';
+      width: 24px; height: 1px;
+      background: var(--orange);
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      color: white;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .section-title em { font-style: italic; color: var(--orange); }
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      line-height: 1.75;
+    }
+    .text-center { text-align: center; }
+    .text-center .section-label { justify-content: center; }
+    .text-center .section-label::before { display: none; }
+    .text-center .section-desc { margin: 0 auto; }
+
+    /* --- ABOUT (THE STORY) --- */
+    .about { background: var(--navy-2); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-video-box {
+      background: var(--navy-3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      aspect-ratio: 16/9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-video-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(231,123,97,0.08) 0%, transparent 60%);
+    }
+    .terminal-demo {
+      width: 100%;
+      height: 100%;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.7rem;
+      color: var(--lime);
+      position: relative;
+      z-index: 1;
+    }
+    .terminal-line { opacity: 0.9; }
+    .terminal-line .prompt { color: var(--orange); }
+    .terminal-line .output { color: var(--text-secondary); }
+    .terminal-line .success { color: var(--lime); }
+    .about-metric {
+      position: absolute;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+    }
+    .about-metric.bottom-left {
+      bottom: -20px;
+      left: -20px;
+    }
+    .about-metric strong {
+      display: block;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--lime);
+    }
+    .about-metric span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .about-content .section-title { margin-bottom: 20px; }
+    .about-content p {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .about-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .about-highlight {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+    .about-highlight .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--orange);
+    }
+    .about-highlight p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-highlights { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* --- SYSTEM --- */
+    .system { background: var(--navy); }
+    .system-intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 64px;
+      gap: 40px;
+    }
+    .system-intro .section-desc { max-width: 400px; }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .step-item {
+      padding: 32px 20px;
+      border-right: 1px solid var(--border);
+      position: relative;
+      transition: background var(--transition);
+      cursor: default;
+    }
+    .step-item:last-child { border-right: none; }
+    .step-item:hover { background: var(--orange-subtle); }
+    .step-num {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--orange);
+      margin-bottom: 16px;
+      display: block;
+    }
+    .step-icon {
+      font-size: 1.6rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .step-item h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: white;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+    .step-item p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    @media (max-width: 900px) {
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .step-item { border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); }
+      .step-item:nth-child(2n) { border-right: none; }
+      .system-intro { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* --- FEATURES --- */
+    .features { background: var(--navy-2); }
+    .features-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .feature-card:hover {
+      border-color: rgba(231,123,97,0.4);
+      transform: translateY(-3px);
+    }
+    .feature-card.featured {
+      border-color: rgba(231,123,97,0.5);
+      background: linear-gradient(135deg, rgba(231,123,97,0.06) 0%, var(--card) 60%);
+    }
+    .feature-card.featured::before {
+      content: 'CORE ENGINE';
+      position: absolute;
+      top: 16px; right: 16px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--orange);
+      background: var(--orange-subtle);
+      border: 1px solid rgba(231,123,97,0.3);
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+    .feature-icon {
+      width: 52px; height: 52px;
+      background: var(--orange-subtle);
+      border: 1px solid rgba(231,123,97,0.2);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 24px;
+    }
+    .feature-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 12px;
+    }
+    .feature-card p {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+    .feature-list li::before {
+      content: '\2713';
+      color: var(--lime);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    @media (max-width: 768px) { .features-grid { grid-template-columns: 1fr; } }
+
+    /* --- TESTIMONIALS --- */
+    .testimonials { background: var(--navy); }
+    .testimonials-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 56px;
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .testimonial-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      transition: border-color var(--transition);
+    }
+    .testimonial-card:hover { border-color: rgba(231,123,97,0.3); }
+    .testimonial-card.large {
+      grid-column: span 2;
+      flex-direction: row;
+    }
+    .stars {
+      color: #F5A623;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+    }
+    .testimonial-text {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      font-style: italic;
+      flex: 1;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .author-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 700;
+      color: white;
+      background: var(--orange);
+      flex-shrink: 0;
+    }
+    .author-info strong {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: white;
+    }
+    .author-info span {
+      font-size: 0.775rem;
+      color: var(--text-muted);
+    }
+    .result-badge {
+      background: rgba(183,236,96,0.1);
+      border: 1px solid rgba(183,236,96,0.25);
+      border-radius: 6px;
+      padding: 10px 16px;
+      font-size: 0.85rem;
+      color: var(--lime);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    @media (max-width: 900px) {
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .testimonial-card.large { grid-column: span 1; flex-direction: column; }
+      .testimonials-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+    }
+
+    /* --- WHAT BEAU DOES (SCHEDULE) --- */
+    .schedule { background: var(--navy-2); }
+    .schedule-intro {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .schedule-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px 36px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      transition: border-color var(--transition), background var(--transition);
+      cursor: pointer;
+    }
+    .schedule-item:hover {
+      border-color: rgba(231,123,97,0.35);
+      background: var(--orange-subtle);
+    }
+    .schedule-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--orange);
+      min-width: 48px;
+    }
+    .schedule-info { flex: 1; }
+    .schedule-info h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 4px;
+    }
+    .schedule-info p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+    .schedule-meta {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .schedule-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--orange);
+      background: var(--orange-subtle);
+      border: 1px solid rgba(231,123,97,0.2);
+      padding: 4px 12px;
+      border-radius: 100px;
+    }
+    .schedule-duration {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    @media (max-width: 768px) {
+      .schedule-item { flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px; }
+      .schedule-meta { flex-wrap: wrap; }
+    }
+
+    /* --- PRICING --- */
+    .pricing { background: var(--navy); }
+    .pricing-header { text-align: center; margin-bottom: 64px; }
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .pricing-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    .pricing-card.featured {
+      border-color: var(--orange);
+      background: linear-gradient(160deg, rgba(231,123,97,0.08) 0%, var(--card) 50%);
+    }
+    .pricing-card.featured::before {
+      content: 'MOST POPULAR';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      background: var(--orange);
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      padding: 5px 18px;
+      border-radius: 0 0 8px 8px;
+    }
+    .pricing-tier {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 12px;
+    }
+    .pricing-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 8px;
+    }
+    .pricing-card > p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+    .pricing-amount {
+      margin-bottom: 32px;
+    }
+    .pricing-amount .price {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: white;
+    }
+    .pricing-amount .price sup {
+      font-size: 1.4rem;
+      vertical-align: top;
+      margin-top: 8px;
+    }
+    .pricing-amount .period {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-left: 4px;
+    }
+    .pricing-amount .per-client {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .pricing-divider {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 28px;
+    }
+    .pricing-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .pricing-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+    .pricing-features li .check {
+      color: var(--lime);
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-weight: 700;
+    }
+    .pricing-features li.muted { opacity: 0.4; }
+    .btn-pricing-primary {
+      display: block;
+      text-align: center;
+      background: var(--orange);
+      color: white;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 14px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background var(--transition);
+    }
+    .btn-pricing-primary:hover { background: var(--orange-dark); }
+    .btn-pricing-secondary {
+      display: block;
+      text-align: center;
+      background: transparent;
+      color: white;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border-light);
+      text-decoration: none;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .btn-pricing-secondary:hover { border-color: var(--orange); background: var(--orange-subtle); }
+    @media (max-width: 900px) { .pricing-cards { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; } }
+
+    /* --- CTA --- */
+    .cta-section {
+      background: var(--navy-2);
+      padding: 120px 0;
+    }
+    .cta-box {
+      background: linear-gradient(135deg, rgba(231,123,97,0.12) 0%, var(--card) 40%, rgba(183,236,96,0.04) 100%);
+      border: 1px solid rgba(231,123,97,0.3);
+      border-radius: var(--radius-lg);
+      padding: 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--orange), var(--lime), transparent);
+    }
+    .cta-box .section-label { justify-content: center; }
+    .cta-box .section-label::before { display: none; }
+    .cta-box .section-title {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      max-width: 700px;
+      margin: 0 auto 20px;
+    }
+    .cta-box .section-desc {
+      margin: 0 auto 40px;
+    }
+    .cta-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .cta-guarantee {
+      margin-top: 24px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    @media (max-width: 768px) { .cta-box { padding: 48px 24px; } }
+
+    /* --- FAQ --- */
+    .faq { background: var(--navy); }
+    .faq-header { text-align: center; margin-bottom: 56px; }
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 22px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      gap: 20px;
+    }
+    .faq-q .icon {
+      color: var(--orange);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      transition: transform var(--transition);
+    }
+    .faq-item.open .faq-q .icon { transform: rotate(45deg); }
+    .faq-a {
+      padding: 0 28px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.3s ease;
+    }
+    .faq-item.open .faq-a {
+      max-height: 300px;
+      padding: 0 28px 22px;
+    }
+    .faq-a p {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      background: var(--navy);
+      border-top: 1px solid var(--border);
+      padding: 60px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 56px;
+    }
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin: 16px 0 24px;
+      max-width: 280px;
+    }
+    .footer-social {
+      display: flex;
+      gap: 10px;
+    }
+    .social-link {
+      width: 36px; height: 36px;
+      background: var(--navy-3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: border-color var(--transition), color var(--transition);
+    }
+    .social-link:hover { border-color: var(--orange); color: var(--orange); }
+    .footer-col h5 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: white;
+      margin-bottom: 18px;
+    }
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-col ul a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      transition: color var(--transition);
+    }
+    .footer-col ul a:hover { color: var(--orange); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-bottom p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+    .footer-links a {
+      text-decoration: none;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: white; }
+    @media (max-width: 768px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">VA<span>Staffer</span></a>
+  <ul class="nav-links">
+    <li><a href="#story">The Story</a></li>
+    <li><a href="#system">How It Works</a></li>
+    <li><a href="#features">What Beau Does</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#pricing" class="nav-cta">Book a Demo</a></li>
+  </ul>
+  <button class="nav-mobile-btn">&#9776;</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-badge">AI Persona OS Marketing Suite</div>
+      <h1 class="hero-title">
+        Meet Beau. He replaced a<br>
+        <em>$4,000/mo marketing team</em><br>
+        with $0 in software.
+      </h1>
+      <p class="hero-desc">
+        Beau is an AI Employee built on OpenClaw. He runs complete local marketing systems for small businesses — Google Business Profile posts, content calendars, local SEO blogs, review responses, service pages, and lead gen — all on autopilot. No ad spend. No marketing hire. No software subscriptions.
+      </p>
+      <div class="hero-actions">
+        <a href="#pricing" class="btn-primary">Get Your AI Employee &rarr;</a>
+        <a href="#story" class="btn-secondary">&#9654; See What Beau Built</a>
+      </div>
+      <div class="hero-proof">
+        <div class="hero-stat">
+          <strong>$0</strong>
+          <span>Software Cost</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <strong>30+</strong>
+          <span>Assets in 8 Days</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <strong>24/7</strong>
+          <span>Always Running</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-label">Launch-Ready Package</div>
+      <h3>AI Marketing Employee</h3>
+      <p>A fully deployed AI team member that runs your client's entire local marketing operation inside OpenClaw.</p>
+      <div class="hero-card-features">
+        <div class="hero-card-feature"><span class="check">&#10003;</span>Automated GBP posting schedule</div>
+        <div class="hero-card-feature"><span class="check">&#10003;</span>Monthly content calendar</div>
+        <div class="hero-card-feature"><span class="check">&#10003;</span>Local SEO blog generation</div>
+        <div class="hero-card-feature"><span class="check">&#10003;</span>Review response system</div>
+        <div class="hero-card-feature"><span class="check">&#10003;</span>Service page builder</div>
+      </div>
+      <div class="hero-card-price">
+        <div class="orig">$4,000+/mo for a marketing team</div>
+        <div class="curr"><sup>$</sup>97 <span>/ mo per client</span></div>
+      </div>
+      <a href="#pricing" class="btn-card">Book Your Demo</a>
+      <p class="hero-card-guarantee">30-day money-back guarantee &middot; Cancel anytime</p>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO BAR -->
+<div class="logo-bar">
+  <div class="logo-bar-inner">
+    <span class="logo-bar-label">Powered By</span>
+    <span class="logo-item">OpenClaw</span>
+    <span class="logo-item">AI Persona OS</span>
+    <span class="logo-item">Claude</span>
+    <span class="logo-item">VA Staffer</span>
+    <span class="logo-item">Vercel</span>
+    <span class="logo-item">Google Business</span>
+  </div>
+</div>
+
+<!-- THE STORY -->
+<section class="about" id="story">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-video-box">
+          <div class="terminal-demo">
+            <div class="terminal-line"><span class="prompt">beau@openclaw ~</span> <span class="output">generating content calendar for Martinez Plumbing...</span></div>
+            <div class="terminal-line"><span class="success">&#10003; 30 GBP posts scheduled for April</span></div>
+            <div class="terminal-line"><span class="success">&#10003; 4 local SEO blog drafts ready</span></div>
+            <div class="terminal-line"><span class="success">&#10003; 12 review responses queued</span></div>
+            <div class="terminal-line"><span class="success">&#10003; 6 service pages generated</span></div>
+            <div class="terminal-line"><span class="prompt">beau@openclaw ~</span> <span class="output">deploying assets to client workspace...</span></div>
+            <div class="terminal-line"><span class="success">&#10003; All assets live. Cost: $0.00</span></div>
+            <div class="terminal-line" style="margin-top:12px"><span class="prompt">beau@openclaw ~</span> <span class="output" style="color:var(--lime)">moving to next client...</span></div>
+          </div>
+        </div>
+        <div class="about-metric bottom-left">
+          <strong>$0.00</strong>
+          <span>Monthly Software Cost</span>
+        </div>
+      </div>
+      <div class="about-content">
+        <div class="section-label">The Origin Story</div>
+        <h2 class="section-title">A plumber asked me to fix his marketing. <em>Beau did it in 8 days.</em></h2>
+        <p>A local plumber was paying $3,800/month for a marketing agency. They were getting 4 blog posts, some social media, and a monthly report full of vanity metrics. He was bleeding money and his phone still wasn't ringing.</p>
+        <p>So we deployed Beau — an AI Employee running inside OpenClaw. Within 8 days, Beau had built 30+ live marketing assets: a full content calendar, weekly GBP posts, optimized service pages for every zip code, review response templates, and a local SEO blog engine that writes and publishes on schedule. Total software cost: zero dollars.</p>
+        <div class="about-highlights">
+          <div class="about-highlight">
+            <div class="num">30+</div>
+            <p>Live pages built in 8 days</p>
+          </div>
+          <div class="about-highlight">
+            <div class="num">100%</div>
+            <p>Brand-consistent output</p>
+          </div>
+          <div class="about-highlight">
+            <div class="num">15-20</div>
+            <p>Hours saved per week</p>
+          </div>
+          <div class="about-highlight">
+            <div class="num">$0</div>
+            <p>Software subscriptions needed</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SYSTEM -->
+<section class="system" id="system">
+  <div class="container">
+    <div class="system-intro">
+      <div>
+        <div class="section-label">The Marketing Engine</div>
+        <h2 class="section-title">7 things Beau does<br><em>every single month</em></h2>
+      </div>
+      <p class="section-desc">Each of these used to require a separate tool, a separate login, and a separate person. Beau handles all seven from one terminal.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-item">
+        <span class="step-num">01</span>
+        <span class="step-icon">&#128205;</span>
+        <h4>GBP Posting</h4>
+        <p>Writes and schedules daily Google Business Profile posts optimized for local search visibility.</p>
+      </div>
+      <div class="step-item">
+        <span class="step-num">02</span>
+        <span class="step-icon">&#128197;</span>
+        <h4>Content Calendar</h4>
+        <p>Builds a full 30-day content calendar aligned to seasonal trends and local events.</p>
+      </div>
+      <div class="step-item">
+        <span class="step-num">03</span>
+        <span class="step-icon">&#128221;</span>
+        <h4>Local SEO Blogs</h4>
+        <p>Generates geo-targeted blog posts that rank for "[service] + [city]" keyword combinations.</p>
+      </div>
+      <div class="step-item">
+        <span class="step-num">04</span>
+        <span class="step-icon">&#11088;</span>
+        <h4>Review Responses</h4>
+        <p>Crafts personalized replies to every Google review within hours — positive and negative.</p>
+      </div>
+      <div class="step-item">
+        <span class="step-num">05</span>
+        <span class="step-icon">&#128196;</span>
+        <h4>Service Pages</h4>
+        <p>Creates SEO-optimized service pages for every offering, every service area, every zip code.</p>
+      </div>
+      <div class="step-item">
+        <span class="step-num">06</span>
+        <span class="step-icon">&#128640;</span>
+        <h4>Lead Generation</h4>
+        <p>Builds lead magnets, contact funnels, and automated follow-up sequences that convert visitors.</p>
+      </div>
+      <div class="step-item">
+        <span class="step-num">07</span>
+        <span class="step-icon">&#128200;</span>
+        <h4>Monthly Reports</h4>
+        <p>Delivers real performance metrics — rankings, traffic, leads generated — not vanity dashboards.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="features-header">
+      <div class="section-label">What You Get</div>
+      <h2 class="section-title">The complete <em>AI marketing system</em> for local businesses</h2>
+      <p class="section-desc">Everything a marketing agency charges $3,000-$5,000/month for — deployed in days, run by an AI Employee, managed from a single dashboard.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">&#128205;</div>
+        <h3>Google Business Profile Engine</h3>
+        <p>Beau writes, schedules, and publishes GBP posts daily — optimized with local keywords, seasonal hooks, and service-area targeting that drives map pack visibility.</p>
+        <ul class="feature-list">
+          <li>Daily post generation and scheduling</li>
+          <li>Photo captions and offer posts</li>
+          <li>Holiday and seasonal campaigns</li>
+          <li>Q&A monitoring and responses</li>
+        </ul>
+      </div>
+      <div class="feature-card featured">
+        <div class="feature-icon">&#128221;</div>
+        <h3>Local SEO Content Machine</h3>
+        <p>The engine that builds authority. Beau writes long-form, geo-targeted blog content that ranks for the exact searches your client's customers are typing into Google.</p>
+        <ul class="feature-list">
+          <li>4-8 SEO blogs per month</li>
+          <li>City + service keyword targeting</li>
+          <li>Internal linking strategy</li>
+          <li>Schema markup and meta optimization</li>
+        </ul>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#11088;</div>
+        <h3>Reputation Management</h3>
+        <p>Every review gets a thoughtful, personalized response within hours. Beau turns 5-star reviews into marketing and handles negative reviews with care and professionalism.</p>
+        <ul class="feature-list">
+          <li>Automated review monitoring</li>
+          <li>Custom response per review context</li>
+          <li>Negative review de-escalation</li>
+          <li>Review generation templates</li>
+        </ul>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#128196;</div>
+        <h3>Service Page Builder</h3>
+        <p>Beau generates conversion-optimized service pages for every offering and every service area — each one a standalone ranking asset targeting a specific local keyword.</p>
+        <ul class="feature-list">
+          <li>Pages for every service + city combo</li>
+          <li>Unique content per page (no templates)</li>
+          <li>Built-in CTAs and trust signals</li>
+          <li>Mobile-first responsive design</li>
+        </ul>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#128640;</div>
+        <h3>Lead Generation System</h3>
+        <p>From lead magnets to follow-up sequences, Beau builds the entire top-of-funnel that turns anonymous website visitors into booked appointments and phone calls.</p>
+        <ul class="feature-list">
+          <li>Custom lead magnet creation</li>
+          <li>Landing page design and copy</li>
+          <li>Automated email follow-up</li>
+          <li>Contact form optimization</li>
+        </ul>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#128197;</div>
+        <h3>Content Calendar + Strategy</h3>
+        <p>No more guessing what to post. Beau builds a 30-day content calendar each month, aligned to local events, industry trends, and seasonal demand patterns.</p>
+        <ul class="feature-list">
+          <li>Full 30-day editorial calendar</li>
+          <li>Social, blog, and GBP coordination</li>
+          <li>Seasonal and event-based hooks</li>
+          <li>Performance-based topic rotation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="results">
+  <div class="container">
+    <div class="testimonials-header">
+      <div>
+        <div class="section-label">Client Results</div>
+        <h2 class="section-title">Business owners who fired their<br><em>marketing agency</em></h2>
+      </div>
+      <div class="result-badge">Avg. 15-20 hrs/week saved</div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card large">
+        <div>
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-text">"I was paying $3,800 a month to a marketing agency and getting four blog posts and a dashboard I never looked at. Beau replaced all of it in the first week. I now have more content going out in a single month than my agency produced in a quarter. My phone is ringing again, and I'm keeping an extra $3,700 every month."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">RM</div>
+            <div class="author-info">
+              <strong>Roberto Martinez</strong>
+              <span>Owner, Martinez Plumbing &middot; Phoenix, AZ</span>
+            </div>
+          </div>
+        </div>
+        <div class="result-badge" style="align-self:flex-start; flex-shrink:0;">+340%<br><small style="font-size:0.7rem;font-weight:400;">Content Output</small></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-text">"We serve 14 zip codes. Beau built unique service pages for every single one in two days. Our organic leads tripled in the first 60 days. This is not something a human team could do at this speed."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:var(--lime);color:var(--navy)">KW</div>
+          <div class="author-info">
+            <strong>Karen Whitfield</strong>
+            <span>Owner, Whitfield Electric &middot; Tampa, FL</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-text">"Every Google review gets a response within hours now. We went from a 3.8 to a 4.7 star rating in three months. Customers actually mention how much they appreciate our responses."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:#8B5CF6">DT</div>
+          <div class="author-info">
+            <strong>David Torres</strong>
+            <span>Owner, Torres HVAC &middot; Dallas, TX</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-text">"I run a small law firm. I don't have time to write blog posts or manage Google. Beau runs my entire online presence while I focus on clients. Best $97 I spend each month."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:#F5A623">AL</div>
+          <div class="author-info">
+            <strong>Angela Liu</strong>
+            <span>Partner, Liu Family Law &middot; San Jose, CA</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-text">"We cancelled our $2,400/month SEO contract and replaced it with Beau. Six months later we have more indexed pages, better rankings, and actual leads coming in. The ROI is absurd."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:#10B981">JP</div>
+          <div class="author-info">
+            <strong>Jason Park</strong>
+            <span>Owner, Park Dental Group &middot; Austin, TX</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT BEAU BUILDS -->
+<section class="schedule" id="deliverables">
+  <div class="container">
+    <div class="schedule-intro">
+      <div class="section-label">Monthly Deliverables</div>
+      <h2 class="section-title">What Beau delivers <em>every single month</em></h2>
+      <p class="section-desc">This is the actual output your clients receive. Not strategy decks. Not "recommendations." Real, published, ranking marketing assets.</p>
+    </div>
+    <div class="schedule-list">
+      <div class="schedule-item">
+        <div class="schedule-num">30</div>
+        <div class="schedule-info">
+          <h4>Google Business Profile Posts Published</h4>
+          <p>One post per day, every day, optimized with local keywords, seasonal hooks, and clear calls to action. Consistent presence in the map pack.</p>
+        </div>
+        <div class="schedule-meta">
+          <span class="schedule-tag">GBP</span>
+          <span class="schedule-duration">Daily &middot; Automated</span>
+        </div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-num">4-8</div>
+        <div class="schedule-info">
+          <h4>Local SEO Blog Articles Written and Published</h4>
+          <p>Long-form, geo-targeted content that ranks for "[service] near [city]" searches. Each article is unique, well-structured, and internally linked.</p>
+        </div>
+        <div class="schedule-meta">
+          <span class="schedule-tag">SEO</span>
+          <span class="schedule-duration">Weekly &middot; Published</span>
+        </div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-num">100%</div>
+        <div class="schedule-info">
+          <h4>Google Reviews Responded To</h4>
+          <p>Every review — positive and negative — gets a personalized, professional response within hours. No templates. No copy-paste. Each one is contextual.</p>
+        </div>
+        <div class="schedule-meta">
+          <span class="schedule-tag">Reputation</span>
+          <span class="schedule-duration">Real-time &middot; 24/7</span>
+        </div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-num">1</div>
+        <div class="schedule-info">
+          <h4>Complete Content Calendar Delivered</h4>
+          <p>A full 30-day editorial plan coordinating GBP posts, blog topics, social content, and seasonal campaigns. Ready to approve and execute.</p>
+        </div>
+        <div class="schedule-meta">
+          <span class="schedule-tag">Strategy</span>
+          <span class="schedule-duration">Monthly &middot; Delivered</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="pricing-header">
+      <div class="section-label">Simple Pricing</div>
+      <h2 class="section-title">Replace a marketing team for <em>less than a dinner out</em></h2>
+      <p class="section-desc">No setup fees on Starter. No software licenses. No per-seat charges. Just a flat monthly retainer and a fully deployed AI marketing employee.</p>
+    </div>
+    <div class="pricing-cards">
+      <div class="pricing-card">
+        <div class="pricing-tier">Starter</div>
+        <h3>Single Client</h3>
+        <p>Deploy Beau for one local business. The full marketing engine running 24/7 for one client at a fraction of agency cost.</p>
+        <div class="pricing-amount">
+          <span class="price"><sup>$</sup>97</span>
+          <span class="period">/ month</span>
+          <span class="per-client">per client</span>
+        </div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li><span class="check">&#10003;</span>30 GBP posts/month</li>
+          <li><span class="check">&#10003;</span>4 local SEO blog articles</li>
+          <li><span class="check">&#10003;</span>Review response system</li>
+          <li><span class="check">&#10003;</span>Monthly content calendar</li>
+          <li><span class="check">&#10003;</span>Monthly performance report</li>
+          <li class="muted"><span class="check">&mdash;</span>Service page generation</li>
+          <li class="muted"><span class="check">&mdash;</span>Lead generation system</li>
+        </ul>
+        <a href="#" class="btn-pricing-secondary">Get Started</a>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-tier">Growth</div>
+        <h3>Full Marketing Suite</h3>
+        <p>The complete AI marketing operation. Everything Beau can do, deployed for one client with nothing held back.</p>
+        <div class="pricing-amount">
+          <span class="price"><sup>$</sup>297</span>
+          <span class="period">/ month</span>
+          <span class="per-client">per client</span>
+        </div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li><span class="check">&#10003;</span>30 GBP posts/month</li>
+          <li><span class="check">&#10003;</span>8 local SEO blog articles</li>
+          <li><span class="check">&#10003;</span>Review response system</li>
+          <li><span class="check">&#10003;</span>Monthly content calendar</li>
+          <li><span class="check">&#10003;</span>Service page generation (unlimited)</li>
+          <li><span class="check">&#10003;</span>Lead magnet + funnel build</li>
+          <li><span class="check">&#10003;</span>Priority support + strategy call</li>
+        </ul>
+        <a href="#" class="btn-pricing-primary">Book a Demo</a>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-tier">Agency</div>
+        <h3>Multi-Client Package</h3>
+        <p>For agencies and consultants managing multiple local businesses. Deploy Beau across your entire client roster at a volume discount.</p>
+        <div class="pricing-amount">
+          <span class="price"><sup>$</sup>197</span>
+          <span class="period">/ month</span>
+          <span class="per-client">per client &middot; minimum 5 clients</span>
+        </div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li><span class="check">&#10003;</span>Everything in Full Marketing Suite</li>
+          <li><span class="check">&#10003;</span>White-label reporting</li>
+          <li><span class="check">&#10003;</span>Dedicated account manager</li>
+          <li><span class="check">&#10003;</span>Custom AI persona per client</li>
+          <li><span class="check">&#10003;</span>Monthly strategy call</li>
+          <li><span class="check">&#10003;</span>Onboarding for each new client</li>
+          <li><span class="check">&#10003;</span>Volume pricing as you scale</li>
+        </ul>
+        <a href="#" class="btn-pricing-secondary">Apply for Agency Plan</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-box">
+      <div class="section-label">Your Clients Deserve Better</div>
+      <h2 class="section-title">Stop paying agencies for work<br><em>an AI Employee does better.</em></h2>
+      <p class="section-desc">Beau is already running marketing for local businesses across 14 industries. He works 24/7, never takes a sick day, never misses a deadline, and costs less than most business owners spend on coffee.</p>
+      <div class="cta-actions">
+        <a href="#" class="btn-primary" style="font-size:1rem; padding:17px 40px;">Book Your Demo Call &rarr;</a>
+        <a href="#pricing" class="btn-secondary">See Pricing</a>
+      </div>
+      <p class="cta-guarantee">30-day money-back guarantee &middot; No long-term contracts &middot; Cancel anytime</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="faq-header">
+      <div class="section-label">Common Questions</div>
+      <h2 class="section-title">Frequently Asked <em>Questions</em></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <button class="faq-q">
+          <span>What exactly is Beau? Is this just another AI writing tool?</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p>Beau is not a tool you log into. He is a fully deployed AI Employee built on the OpenClaw platform using the AI Persona OS framework. He has a persistent identity, memory, and workflow — he runs your client's marketing operation the same way a dedicated marketing hire would, except he works 24/7, costs a fraction, and never drops the ball. He writes, publishes, responds, schedules, and reports autonomously.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>How is this different from hiring a marketing agency?</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p>A typical local marketing agency charges $2,000-$5,000/month and delivers 4-8 pieces of content, maybe some social posts, and a monthly report. Beau delivers 30+ GBP posts, 4-8 blog articles, unlimited review responses, service pages for every zip code, and a full content calendar — every month, on time, for $97-$297. The output is higher, the turnaround is faster, and the cost is 90% less.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>What do you mean by "$0 in software cost"?</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p>Beau runs inside OpenClaw, which is the infrastructure we manage. You don't need to buy Jasper, Surfer SEO, Hootsuite, Canva, or any other marketing tool. There are no per-seat licenses, no API costs passed through to you, and no hidden platform fees. Your monthly retainer covers everything — the AI, the infrastructure, the output, and the support.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>Will the content actually sound good? Or will it sound like AI?</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p>Beau is built on the AI Persona OS framework, which means he has a distinct voice profile tuned to each client's brand. During onboarding, we configure his tone, vocabulary, and style to match the business. The content reads like it was written by someone who understands the industry and the local market — because Beau has been trained to write that way. Every piece is reviewed before publishing.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>How long does it take to get set up?</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p>Most clients are fully deployed within 5-7 business days. We run an AI Forging Session during onboarding where we configure Beau's persona, connect your client's accounts, and generate the first month of content. Many clients see their first batch of published assets within the first week.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>Can I use this for my own agency's clients?</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p>Yes — the Agency plan is built exactly for this. You deploy Beau across your entire client roster with white-label reporting, custom AI personas per client, and volume pricing that makes the math work at scale. Many of our Agency partners charge their clients $1,500-$3,000/month for the marketing services Beau delivers at $197/client. The margin is yours to keep.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">VA<span style="color:var(--orange)">Staffer</span></a>
+        <p>The AI Persona OS Marketing Suite by VA Staffer — deploying AI Employees that run complete local marketing operations for small businesses through the OpenClaw platform.</p>
+        <div class="footer-social">
+          <a href="#" class="social-link">&#120143;</a>
+          <a href="#" class="social-link">in</a>
+          <a href="#" class="social-link">&#9654;</a>
+          <a href="#" class="social-link">&#128247;</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Product</h5>
+        <ul>
+          <li><a href="#system">How It Works</a></li>
+          <li><a href="#features">What Beau Does</a></li>
+          <li><a href="#deliverables">Monthly Deliverables</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#results">Client Results</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About VA Staffer</a></li>
+          <li><a href="#">OpenClaw Platform</a></li>
+          <li><a href="#">AI Persona OS</a></li>
+          <li><a href="#">Case Studies</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Support</h5>
+        <ul>
+          <li><a href="#">Book a Demo</a></li>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Partner Program</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 VA Staffer. AI Persona OS Marketing Suite. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
